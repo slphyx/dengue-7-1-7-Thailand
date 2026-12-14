@@ -1,13 +1,40 @@
-# dengue717 0.1.0 (development)
-Install the source archive with `install.packages('dengue717_0.1.0.tar.gz', repos=NULL, type='source')`.
+## R Package: dengue717
+
+The `dengue717` R package provides a reusable implementation of the analytical framework described in our manuscript:
+
+*How much could faster outbreak response reduce dengue burden? A 7-1-7–inspired analysis using national surveillance data from Thailand.*
+
+The package supports surveillance data validation, outbreak detection, counterfactual response scenarios, bootstrap uncertainty estimation, and an offline interactive Shiny application.
+
+### Installation
+
+```r
+install.packages("remotes")
+
+remotes::install_github(
+  "slphyx/dengue-7-1-7-Thailand",
+  subdir = "package"
+)
+```
+
+### Getting started
 
 ```r
 library(dengue717)
-x <- read_dengue(system.file('extdata','example.csv',package='dengue717'))
-r <- analyse_dengue(x)
-summary(r)
-plot(r)
-export_results(r,'results')
-# Optional: install.packages('shiny'); run_app()
+
+help(package = "dengue717")
 ```
-CSV must have year,week,cases in order, 5-50 consecutive years, max 1 MB, no duplicate or missing values. Strict fixed52 default; ISO optional. Manuscript mode permits missing weeks and extra week 53, never imputes. Missing weeks and year boundaries split episodes. Thresholds calculated from all observed years including evaluation years. Case reductions assume constant average cases per outbreak week, not causal effectiveness. Sparse thresholds and few episodes limit inference. Bootstrap intervals use episode resampling and do not account for all uncertainty. Synthetic example only; Thailand data excluded pending redistribution permission. Maintainer identity and GPL-3 license are provisional and must be approved before publication. Shiny interface is experimental.
+
+### Launch the offline application
+
+```r
+install.packages("shiny")
+
+dengue717::run_app()
+```
+
+### Development status
+
+Version 0.1.0 is an initial development release. The package estimates potential reductions in reported dengue burden under hypothetical outbreak-shortening scenarios. It does not establish the causal effectiveness of implementing the 7-1-7 framework.
+
+The graphical interface is currently experimental.
