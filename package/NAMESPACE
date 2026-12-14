@@ -1,0 +1,6 @@
+export(read_dengue,validate_dengue,data_quality,weekly_baseline,weekly_threshold,detect_outbreaks,shorten_by_k,shorten_to_target,bootstrap_averted,sensitivity_analysis,analyse_dengue,run_app,export_results,download_template)
+importFrom(stats,quantile,median,setNames)
+importFrom(utils,read.csv,write.csv)
+S3method(print,dengue717_result)
+S3method(summary,dengue717_result)
+S3method(plot,dengue717_result)

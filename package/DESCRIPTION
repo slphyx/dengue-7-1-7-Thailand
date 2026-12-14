@@ -1,0 +1,12 @@
+Package: dengue717
+Type: Package
+Title: Retrospective Dengue Outbreak Response Scenario Analysis
+Version: 0.1.0
+Authors@R: person('Development', 'Team', email='maintainer@example.org', role=c('aut','cre'))
+Description: Validates weekly dengue surveillance data and estimates potential
+    cases averted under hypothetical reductions in outbreak duration using
+    a retrospective 7-1-7 inspired framework.
+License: GPL-3
+Encoding: UTF-8
+Imports: stats, utils, graphics
+Suggests: shiny

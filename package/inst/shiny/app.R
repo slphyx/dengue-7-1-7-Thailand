@@ -1,0 +1,9 @@
+library(shiny)
+ui <- fluidPage(titlePanel('Dengue 7-1-7 Explorer'),p('Retrospective hypothetical scenarios, not causal estimates.'),sidebarLayout(sidebarPanel(fileInput('file','Weekly CSV',accept='.csv'),checkboxInput('example','Use synthetic example'),selectInput('mode','Validation',c('strict','manuscript')),selectInput('calendar','Calendar',c('fixed52','ISO')),selectInput('q','Threshold',c(.7,.75,.8,.85,.9),selected=.8),checkboxInput('confirm','I confirm these are comparable weekly incident case counts for one area, not cumulative counts.'),actionButton('go','Run analysis')),mainPanel(verbatimTextOutput('status'),plotOutput('plot'),tableOutput('episodes'),tableOutput('totals'),tableOutput('sensitivity'),downloadButton('download','Download result object'))))
+server <- function(input,output,session) {
+ r <- eventReactive(input$go,{ req(input$confirm); path <- if(input$example) system.file('extdata','example.csv',package='dengue717') else { req(input$file); validate(need(grepl('\\.csv$',input$file$name,ignore.case=TRUE),'CSV only')); input$file$datapath }; tmp <- tempfile(fileext='.csv'); on.exit(unlink(tmp)); file.copy(path,tmp); tryCatch(dengue717::analyse_dengue(tmp,threshold=as.numeric(input$q),validation_mode=input$mode,calendar=input$calendar),error=function(e) e) })
+ good <- reactive({ x <- r(); validate(need(!inherits(x,'error'),if(inherits(x,'error')) conditionMessage(x) else '')); x })
+ output$status <- renderPrint({x<-r(); if(inherits(x,'error')) cat(conditionMessage(x)) else print(x)})
+ output$plot <- renderPlot(plot(good())); output$episodes <- renderTable(good()$outbreaks); output$totals <- renderTable(good()$totals); output$sensitivity <- renderTable(good()$sensitivity); output$download <- downloadHandler(filename=function() 'dengue717-results.rds',content=function(file) saveRDS(good(),file))
+}
+shinyApp(ui,server)
